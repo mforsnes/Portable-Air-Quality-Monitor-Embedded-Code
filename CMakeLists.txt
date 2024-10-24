@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.28)
+cmake_minimum_required(VERSION 3.13)
 include(pico_sdk_import.cmake)
 
 project(pico C CXX ASM)
@@ -13,14 +13,23 @@ add_executable(pico
         src/sensors/bme680.c
         src/sensors/lis3.c
         src/ble/ble_service.c
+        src/config/pin_config.h
+        src/utils/timer.c
+        src/utils/timer.h
+        src/utils/circular_buffer.c
+        src/utils/circular_buffer.h
 )
 
-# Pull in common dependencies
-target_link_libraries(pico pico_stdlib hardware_i2c hardware_spi hardware_ble)
+target_link_libraries(pico
+        pico_stdlib
+        hardware_i2c
+        hardware_spi
+        hardware_ble
+)
 
-# Enable USB output, disable UART output
+#Enable usb output, disable uart output
 pico_enable_stdio_usb(pico 1)
 pico_enable_stdio_uart(pico 0)
 
-# Create map/bin/hex/uf2 file etc.
+#Create map/bin/hex/uf2 file
 pico_add_extra_outputs(pico)
