@@ -7,6 +7,7 @@ set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 17)
 
 set(PICO_BOARD pico_w)
+#commented out as not necessary, but if issues with cmake finding pico sdk could be useful
 #set(PICO_SDK_PATH "C:/Users/Mark/CLionProjects/pico-sdk")
 
 pico_sdk_init()
