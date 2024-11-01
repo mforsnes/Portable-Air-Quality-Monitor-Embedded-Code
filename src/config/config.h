@@ -14,9 +14,9 @@
 #define BME680_VOC_MAX_PPM          10000.0f   //max reasonable VOC ppm value
 
 //Static baseline values for clean air calibration
-#define VOC_BASELINE_TEMP        20.0f     //calibration temperature (degrees C)
-#define VOC_BASELINE_HUM         40.0f     //calibration humidity (percent humidity)
-#define VOC_BASELINE_RESISTANCE  100.0f    //calibration gas resistance (kilo ohms)
+#define VOC_BASELINE_TEMP        15.00f     //calibration temperature (degrees C)
+#define VOC_BASELINE_HUM         44.37f     //calibration humidity (percent humidity)
+#define VOC_BASELINE_RESISTANCE  55.12f    //calibration gas resistance (kilo ohms)
 
 // Temperature compensation coefficients
 #define VOC_TEMP_QUAD_COEFF     0.0018f
