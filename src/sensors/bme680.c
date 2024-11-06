@@ -112,40 +112,21 @@ bool bme680_read_data(air_quality_t *data) {
 }
 
 float calculate_voc_ppm(float gas_resistance, float temperature, float humidity) {
-    //validate gas resistance
-    if (gas_resistance < VOC_MIN_GAS_RESISTANCE ||
-        gas_resistance > VOC_MAX_GAS_RESISTANCE) {
+    float resistance_k = gas_resistance;
+
+    if (resistance_k >= 50.0f) {
         return 0.0f;
-        }
-
-    //quadratic temperature compensation
-    float temp_diff = temperature - VOC_BASELINE_TEMP;
-    float temp_factor = (VOC_TEMP_QUAD_COEFF * temp_diff * temp_diff) +
-                       (VOC_TEMP_LINEAR_COEFF * temp_diff) +
-                       VOC_TEMP_CONST;
-
-    //quadratic humidity compensation
-    float hum_diff = humidity - VOC_BASELINE_HUM;
-    float hum_factor = (VOC_HUM_QUAD_COEFF * hum_diff * hum_diff) +
-                      (VOC_HUM_LINEAR_COEFF * hum_diff) +
-                      VOC_HUM_CONST;
-
-    //apply temp and humidity compensations
-    float compensated_resistance = gas_resistance * temp_factor * hum_factor;
-
-    //resistance ration calculation against baseline values
-    float resistance_ratio = compensated_resistance / VOC_BASELINE_RESISTANCE;
-
-    //ppm calculation
-    float voc_ppm = 0.0f;
-    if (resistance_ratio > 0) {
-        // Logarithmic conversion with scaling factor
-        voc_ppm = 3000.0f * (1.0f - log10f(resistance_ratio));
-
-        //output bound
-        if (voc_ppm < 0.0f) voc_ppm = 0.0f;
-        if (voc_ppm > BME680_VOC_MAX_PPM) voc_ppm = BME680_VOC_MAX_PPM;
     }
-
-    return voc_ppm;
+    else if (resistance_k >= 10.0f) {
+        return (50.0f - resistance_k) * (1.0f / 40.0f);
+    }
+    else if (resistance_k >= 5.0f) {
+        return 1.0f + (10.0f - resistance_k) * (5.0f / 5.0f);
+    }
+    else if (resistance_k >= 2.0f) {
+        return 6.0f + (5.0f - resistance_k) * (4.0f / 3.0f);
+    }
+    else {
+        return 10.0f + (2.0f - resistance_k) * (40.0f / 2.0f);
+    }
 }
